@@ -93,8 +93,8 @@
 
 | 資產 | 值 | 誰能存取 |
 |---|---|---|
-| GitHub repo | | 主持人 |
-| GitHub Pages URL | | 公開 |
+| GitHub repo | `dryada98551/battle-royale-2027` | 主持人 |
+| GitHub Pages URL | `https://dryada98551.github.io/battle-royale-2027/` | 公開 |
 | 前端設定檔 | `frontend/js/config.js` | 公開，僅含公開 ID |
 | 私人試算表名稱 / ID | `BR2027-Private` / | 主持人、Apps Script |
 | 公開試算表名稱 / ID | `BR2027-Public` / | 知道連結者可檢視 |
@@ -182,8 +182,8 @@ V1 採朋友間信任機制。知道他人 Player ID 的人，仍可能查到對
 3. 在 `frontend/js/config.js` 填入：
    - 公開試算表 ID
    - Apps Script `/exec` URL
-4. 開啟 GitHub Pages，來源指向前端目錄或對應 workflow。
-5. 用手機與電腦打開 Pages URL。
+4. 開啟 GitHub Pages，來源使用 GitHub Actions。workflow 只發布 `frontend/`。
+5. 用手機與電腦打開 `https://dryada98551.github.io/battle-royale-2027/`。
 
 `config.js` 只能放公開識別碼。
 

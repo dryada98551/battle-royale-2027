@@ -49,7 +49,7 @@
 | 捲動演出 | 依捲動進度控制文字出現與背景轉變 | 見 [visual.md](visual.md) |
 | 背景圖 | 煙火圖、黑暗廢墟圖、室內槍械補給圖 | 頁首、中段、頁尾的氣氛變化 |
 | 內容來源 | [story.md](story.md) | 正式文案 |
-| 託管 | 待確認，先前建議 GitHub Pages | 公開網址 |
+| 託管 | GitHub Pages；GitHub Actions 只發布 `frontend/` | 根網址即故事主頁 |
 
 ```mermaid
 flowchart LR
@@ -73,6 +73,8 @@ flowchart LR
 ```text
 battle-royale-2027/
 ├── README.md
+├── .gitignore
+├── .github/workflows/pages.yml
 ├── docs/
 │   ├── README.md
 │   ├── phase-1.md

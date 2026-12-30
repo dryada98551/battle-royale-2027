@@ -6,6 +6,12 @@
 
 第一階段頁面介紹開場與委託 001。資訊隨下滑慢慢出現。背景先由煙火轉成黑暗廢墟，頁尾再轉成室內、有槍有補給的黑暗血腥畫面。不登入，不記錄每人點數。
 
+公開網址：
+
+[https://dryada98551.github.io/battle-royale-2027/](https://dryada98551.github.io/battle-royale-2027/)
+
+網站檔案放在 `frontend/`。GitHub Actions 只把這個目錄發布到 GitHub Pages，所以根網址就是故事主頁。`docs/` 不會出現在玩家網站上。
+
 ## 本機預覽
 
 ```bash

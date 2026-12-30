@@ -1,6 +1,7 @@
 # 前端頁面及操作流程
 
-本文件描述玩家介面。第一版試作已建立於 `frontend/`。
+本文件描述玩家介面。第一版試作已建立於 `frontend/`。  
+公開網址為 [https://dryada98551.github.io/battle-royale-2027/](https://dryada98551.github.io/battle-royale-2027/)。GitHub Actions 只發布 `frontend/`，因此根網址就是主頁。
 
 目前實作範圍以第一階段為準，見 [phase-1.md](phase-1.md)。  
 捲動與背景演出見 [visual.md](visual.md)。

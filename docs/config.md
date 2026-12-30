@@ -15,8 +15,8 @@
 |---|---|---|
 | 系統名稱 | `2027 大逃殺` | 預留 |
 | 時區 | `Asia/Taipei` | 預留 |
-| GitHub repo | `battle-royale-2027` | 預留 |
-| GitHub Pages URL | 預留 | 預留 |
+| GitHub repo | `battle-royale-2027` | `dryada98551/battle-royale-2027` |
+| GitHub Pages URL | `https://dryada98551.github.io/battle-royale-2027/` | `https://dryada98551.github.io/battle-royale-2027/` |
 | 私人試算表名稱 | `BR2027-Private` | 預留 |
 | 私人試算表 ID | 不進前端、不進公開文件以外的秘密管道 | 預留 |
 | 公開試算表名稱 | `BR2027-Public` | 預留 |
@@ -121,7 +121,8 @@ window.BR2027_CONFIG = {
 | 項目 | 預定值 |
 |---|---|
 | Repo 可見性 | 公開。GitHub Free 的 Pages 需要公開儲存庫 |
-| 發布來源 | `frontend/` 或對應 workflow，實作時再定 |
+| 發布來源 | GitHub Actions workflow `.github/workflows/pages.yml`，只上傳 `frontend/` |
+| 公開網址 | `https://dryada98551.github.io/battle-royale-2027/` |
 | 自訂網域 | V1 可不做，待 Q-005 |
 | 前端內容 | 靜態 HTML / CSS / JavaScript |
 
