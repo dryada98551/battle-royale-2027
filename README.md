@@ -1,1 +1,34 @@
 # battle-royale-2027
+
+2027 大逃殺｜第二屆生存計畫
+
+目前已完成第一版試作：公開的 RWD 故事主頁。試算表、Apps Script 與 Drive 尚未建立。
+
+第一階段頁面介紹開場與委託 001。資訊隨下滑慢慢出現。背景先由煙火轉成黑暗廢墟，頁尾再轉成室內、有槍有補給的黑暗血腥畫面。不登入，不記錄每人點數。
+
+## 本機預覽
+
+```bash
+python3 -m http.server 8765
+```
+
+打開 `http://127.0.0.1:8765/frontend/`。
+
+## 文件
+
+從 [docs/README.md](docs/README.md) 開始。
+
+- [第一階段範圍](docs/phase-1.md)
+- [故事正文](docs/story.md)
+- [前端頁面](docs/frontend.md)
+- [視覺與捲動演出](docs/visual.md)
+- [系統架構](docs/architecture.md)
+- [決策紀錄](docs/decisions.md)
+- [里程碑](docs/milestones.md)
+- [設定基準](docs/config.md)
+- [資料模型](docs/sheets-schema.md)
+- [Apps Script API](docs/api.md)
+- [照片儲存](docs/storage.md)
+- [計分規則](docs/scoring.md)
+- [錯誤處理](docs/errors.md)
+- [Runbook](docs/RUNBOOK.md)
