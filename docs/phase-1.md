@@ -7,7 +7,8 @@
 | 最後更新 | 2026-12-30 |
 
 本文件定義目前要做的產品內容。  
-**第一版試作已放在 `frontend/`。試算表、Apps Script 與 Drive 仍不建立。**
+**第一版試作已放在 `frontend/`。試算表、Apps Script 與 Drive 仍不建立。**  
+第二階段會員範圍見 [phase-2.md](phase-2.md)。
 
 故事正文見 [story.md](story.md)。頁面規格見 [frontend.md](frontend.md)。
 

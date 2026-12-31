@@ -17,6 +17,12 @@
     <link rel="stylesheet" href="css/app.css" />
   </head>
   <body>
+    <nav class="topbar" aria-label="會員">
+      <button class="button" type="button" data-line-login>使用 LINE 登入</button>
+      <a class="button button--ghost" data-member-link href="member.html" hidden>會員頁</a>
+    </nav>
+    <p class="auth-status topbar__status" data-auth-status hidden></p>
+
     <div class="stage" aria-hidden="true">
       <div class="stage__image stage__image--fireworks"></div>
       <div class="stage__image stage__image--ruins"></div>
@@ -56,11 +62,12 @@
 
         <section class="mission reveal" data-reveal>
           <h2>【委託 001｜倖存者的乾杯】</h2>
+          <p class="mission__meta" data-mission-window hidden></p>
           <p>
             無論此刻的你身在何處，請拍下手中的那杯酒、飲料，或是一杯水，將照片分享至群組。
           </p>
           <p>
-            留下一句話，送給新的一年、自己，或是曾經與你並肩作戰的夥伴。
+            留下一句話。用你的角色會講的方式，越中二越好。單純中二的話也可以。
           </p>
         </section>
 
@@ -87,6 +94,10 @@
         }
       </style>
     </noscript>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/mission.js"></script>
     <script src="js/story.js"></script>
   </body>
 </html>

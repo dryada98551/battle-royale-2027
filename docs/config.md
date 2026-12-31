@@ -1,6 +1,6 @@
 # 設定基準
 
-> **後續階段文件。** 第一階段只做公開故事主頁，不使用本文件中的試算表、Apps Script、Drive 設定。見 [phase-1.md](phase-1.md)。
+> **後續階段文件。** 第一階段只做公開故事主頁。第二階段會用到私人 Google Sheet、Apps Script 與 LINE Login，但這些設定都還沒建立。見 [phase-1.md](phase-1.md)、[phase-2.md](phase-2.md)。
 
 本文件記錄預定設定，不是已上線環境。  
 實際 ID、URL、帳號一律標為 **預留**，系統建立後再填。
@@ -25,6 +25,7 @@
 | Apps Script `/exec` URL | 可放前端 | 預留 |
 | Drive 根資料夾 | `BR2027` | 預留 |
 | Drive 根資料夾 ID | 只放 Apps Script / Settings | 預留 |
+| 角色圖資料夾 | `BR2027/characters`，第二階段使用 | 預留 |
 | 主持人 Google 帳號類型 | 待確認，見 Q-004 | 預留 |
 | 測試 Player ID | 與正式玩家分開 | 預留 |
 
@@ -38,19 +39,20 @@
 window.BR2027_CONFIG = {
   eventName: "2027 大逃殺",
   timezone: "Asia/Taipei",
-  publicSheetId: "<PUBLIC_SHEET_ID>",
+  lineChannelId: "<LINE_CHANNEL_ID>",
   appsScriptUrl: "<APPS_SCRIPT_EXEC_URL>",
-  playerIdStorage: "sessionStorage"
+  sessionStorageKey: "br2027_session"
 };
 ```
 
 禁止放入：
 
 - GitHub Token
+- LINE Channel Secret
 - Google OAuth client secret 或任何存取憑證
 - 私人試算表 ID
 - Drive 資料夾的管理權資訊
-- 正式 Player ID 清單
+- 正式會員的 `line_user_id` 清單
 
 `playerIdStorage` 目前建議 `sessionStorage`，待 Q-002 確認。
 

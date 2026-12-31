@@ -4,12 +4,12 @@
 |---|---|
 | 系統 | 2027 大逃殺｜第二屆生存計畫 |
 | 文件性質 | 設計說明，非正式上線文件 |
-| 狀態 | 第一版試作已建立 |
-| 最後更新 | 2026-12-30 |
+| 狀態 | 第一階段網站已公開；第二階段範圍已確認，尚未開發 |
+| 最後更新 | 2026-12-31 |
 
 第一版試作網站已放在 `frontend/`。試算表、Apps Script 與 Drive 仍未建立。
 
-第一階段產品範圍見 [phase-1.md](phase-1.md)。待確認事項見 [decisions.md](decisions.md)。
+第一階段產品範圍見 [phase-1.md](phase-1.md)。第二階段見 [phase-2.md](phase-2.md)。待確認事項見 [decisions.md](decisions.md)。
 
 ---
 
@@ -78,6 +78,8 @@ battle-royale-2027/
 ├── docs/
 │   ├── README.md
 │   ├── phase-1.md
+│   ├── phase-2.md
+│   ├── phase-2-setup.md
 │   ├── story.md
 │   ├── visual.md
 │   ├── architecture.md
@@ -91,14 +93,16 @@ battle-royale-2027/
 │   ├── scoring.md
 │   ├── errors.md
 │   └── RUNBOOK.md
-└── frontend/
-    ├── index.html
-    ├── css/app.css
-    ├── js/story.js
-    └── assets/
-        ├── bg-fireworks.jpg
-        ├── bg-ruins.jpg
-        └── bg-battle.jpg
+├── frontend/
+│   ├── index.html
+│   ├── callback.html
+│   ├── member.html
+│   ├── css/app.css
+│   ├── js/
+│   └── assets/
+└── gas/
+    ├── Code.gs
+    └── appsscript.json
 ```
 
 ---
@@ -116,20 +120,67 @@ battle-royale-2027/
 
 ---
 
-## 5. 第一階段與後續階段的關係
+## 5. 第二階段預定架構
+
+第二階段做 LINE 會員、角色顯示、委託 001 效期與完成紀錄。產品規則見 [phase-2.md](phase-2.md)。  
+**開發已開始。雲端項目尚未接通。**
+
+已確認：
+
+- 故事主頁維持公開
+- 會員用 LINE 登入
+- 登入後進入會員頁
+- 會員資料寫入 Google Sheet
+- 後端使用 Google Apps Script
+- 角色資料放在 `Characters`，主持人在 `Members.character_id` 配對
+- 角色圖放在 Google Drive 私人資料夾
+- 委託 001 是否完成由主持人在 Sheet 標記
+- 委託 001 效期由主持人在 `Missions` 設定
+- 效期外完成時，主持人仍可標記完成
+- 不檢查活動群組
+- 不做點數、網站提交、照片上傳
+
+| 元件 | 作法 | 用途 |
+|---|---|---|
+| 網站 | GitHub Pages 上的 `frontend/` | 故事主頁、LINE 登入入口、會員頁 |
+| 身分 | LINE Login | 確認玩家是哪一個 LINE 使用者 |
+| 後端 | Google Apps Script | 驗證登入、讀寫會員、角色與任務完成資料 |
+| 資料庫 | `BR2027-Private` 的 `Members`、`Characters`、`Mission001`、`Missions` | 保存資料，供主持人維護角色、配對會員、設定效期、標記任務、刪除會員 |
+
+```mermaid
+flowchart LR
+  Player[玩家瀏覽器]
+  Page[公開網站]
+  Line[LINE Login]
+  Member[會員頁]
+  Gas[Apps Script]
+  Sheet[Google Sheet]
+
+  Player --> Page
+  Page --> Line
+  Line --> Member
+  Member --> Gas
+  Gas --> Sheet
+```
+
+LINE Channel Secret、私人試算表 ID 不得放進前端或公開 repo。
+
+---
+
+## 6. 第一階段與後續階段的關係
 
 開場白已寫明：接下來一年每月會有新委託，參與和選擇可能成為未來籌碼。  
-點數、資產、登入、網站提交，都等後續階段再決定何時做。
+第二階段先做會員、角色與委託 001 完成紀錄。點數、資產、網站提交，都等之後再決定何時做。
 
 後續若要做個人資料與計分，再重新確認架構是否足夠。下面保留先前的系統預定，供之後對照，不納入第一階段開發。
 
 ---
 
-## 6. 後續階段預定架構
+## 7. 後續階段預定架構
 
-以下是先前討論過的較完整系統，**第一階段不實作**。
+以下是先前討論過的較完整系統，**第一階段與第二階段都不實作點數與提交**。
 
-### 6.1 預定原則
+### 7.1 預定原則
 
 - 不自行架設後端伺服器
 - 不使用 Kubernetes、VM 或 Cloud Run
@@ -139,7 +190,7 @@ battle-royale-2027/
 - 採用純前端靜態網站
 - 使用 Google Apps Script 處理資料寫入及自動化邏輯
 
-### 6.2 預定元件
+### 7.2 預定元件
 
 | 元件 | 技術選型 | 主要用途 |
 |---|---|---|
@@ -149,12 +200,12 @@ battle-royale-2027/
 | 正式資料 | Google Sheets `BR2027-Private` | 玩家、提交、點數、審核 |
 | File Storage | Google Drive | 任務照片儲存 |
 | Serverless Backend | Google Apps Script | 資料寫入、照片上傳、計分及自動化 |
-| Player Identification | 玩家專屬識別碼 | 個人頁面及資料讀取 |
+| Player Identification | 第二階段改為 LINE Login；舊案 Player ID 不再作為第二階段方案 | 個人頁面及資料讀取 |
 
-### 6.3 預定資料流
+### 7.3 預定資料流
 
 1. 公開查詢：前端讀取公開試算表，顯示已發布任務與公告。
-2. 個人查詢：玩家輸入 Player ID，由 Apps Script 回傳該玩家資料。
+2. 個人查詢：舊案是輸入 Player ID；第二階段改為 LINE 登入後再讀會員資料。
 3. 任務提交：前端把文字與照片送到 Apps Script。
 4. 照片上傳：Apps Script 存到 Google Drive。
 5. 審核及計分：自動任務由系統入帳；人工任務由主持人在 Sheets 審核後入帳。
@@ -163,9 +214,10 @@ battle-royale-2027/
 
 ---
 
-## 7. 相關文件
+## 8. 相關文件
 
 - 第一階段範圍：[phase-1.md](phase-1.md)
+- 第二階段範圍：[phase-2.md](phase-2.md)
 - 故事正文：[story.md](story.md)
 - 前端頁面：[frontend.md](frontend.md)
 - 視覺與捲動演出：[visual.md](visual.md)

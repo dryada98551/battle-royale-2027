@@ -2,9 +2,11 @@
 
 2027 大逃殺｜第二屆生存計畫
 
-目前已完成第一版試作：公開的 RWD 故事主頁。試算表、Apps Script 與 Drive 尚未建立。
+目前已完成第一版試作：公開的 RWD 故事主頁。第二階段會員功能已開始開發，試算表、Apps Script、Drive 與 LINE Login 尚未接通。
 
 第一階段頁面介紹開場與委託 001。資訊隨下滑慢慢出現。背景先由煙火轉成黑暗廢墟，頁尾再轉成室內、有槍有補給的黑暗血腥畫面。不登入，不記錄每人點數。
+
+第二階段範圍已確認：LINE 會員、角色顯示、委託 001 效期與完成紀錄。完成與否最終由主持人在 Google Sheet 標記，效期外仍可補登完成。開發已開始。範圍見 [docs/phase-2.md](docs/phase-2.md)，接通步驟見 [docs/phase-2-setup.md](docs/phase-2-setup.md)。
 
 公開網址：
 
@@ -25,6 +27,8 @@ python3 -m http.server 8765
 從 [docs/README.md](docs/README.md) 開始。
 
 - [第一階段範圍](docs/phase-1.md)
+- [第二階段範圍](docs/phase-2.md)
+- [第二階段設定步驟](docs/phase-2-setup.md)
 - [故事正文](docs/story.md)
 - [前端頁面](docs/frontend.md)
 - [視覺與捲動演出](docs/visual.md)
